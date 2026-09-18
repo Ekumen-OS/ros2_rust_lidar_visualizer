@@ -1,0 +1,11 @@
+[package]
+name = "lidar_visualizer"
+version = "0.1.0"
+edition = "2021"
+
+rust-version = "1.95.0"
+
+[dependencies]
+rclrs = "0.7"
+rerun = { version = "0.34", features = ["web_viewer"] }
+sensor_msgs = "*"

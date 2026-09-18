@@ -1,0 +1,51 @@
+{
+    "name": "ros2-rust dev",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": "..",
+        "args": {
+            "ROS_DISTRO": "humble"
+        }
+    },
+    "overrideCommand": true,
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}"
+    },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/src/lidar_visualizer,type=bind",
+    "workspaceFolder": "/workspace",
+    "mounts": [
+        "type=bind,source=/tmp/.X11-unix,target=/tmp/.X11-unix",
+        // Bind .ssh folder for SSH access
+        "type=bind,source=${localEnv:HOME}/.ssh,target=/home/dev/.ssh",
+        // Named volumes for ros2_rust deps and colcon build artifacts
+        "type=volume,source=ros2_rust_ws_src,target=/workspace/src/ros2_rust"
+    ],
+    "remoteUser": "dev",
+    "updateRemoteUserUID": true,
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer",
+                "bierner.github-markdown-preview",
+                "bierner.markdown-preview-github-styles",
+                "github.vscode-github-actions",
+                "pbkit.vscode-pbkit",
+                "streetsidesoftware.code-spell-checker",
+                "yzhang.markdown-all-in-one",
+                "tamasfe.even-better-toml",
+                "ritwickdey.liveserver",
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "google.geminicodeassist"
+            ]
+        }
+    },
+    "runArgs": [
+        "--network=host",
+        "--runtime=nvidia", // Use NVIDIA runtime for GPU access
+        "--gpus=all", // Use all available GPUs
+        "--name=rost"
+    ],
+    "postCreateCommand": "sudo chown -R dev:dev /workspace; sudo chown -R dev:dev /opt/cargo",
+    "postStartCommand": "find . -mindepth 1 -not -path \"./src/lidar_visualizer*\" -exec sudo chown -R dev:dev {} + && bash /workspace/src/lidar_visualizer/.devcontainer/entrypoint.sh true"
+}
