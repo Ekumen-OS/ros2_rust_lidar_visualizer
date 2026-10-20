@@ -14,11 +14,7 @@
     "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/src/lidar_visualizer,type=bind",
     "workspaceFolder": "/workspace",
     "mounts": [
-        "type=bind,source=/tmp/.X11-unix,target=/tmp/.X11-unix",
-        // Bind .ssh folder for SSH access
-        "type=bind,source=${localEnv:HOME}/.ssh,target=/home/dev/.ssh",
-        // Named volumes for ros2_rust deps and colcon build artifacts
-        "type=volume,source=ros2_rust_ws_src,target=/workspace/src/ros2_rust"
+        "type=bind,source=/tmp/.X11-unix,target=/tmp/.X11-unix"
     ],
     "remoteUser": "dev",
     "updateRemoteUserUID": true,
@@ -46,6 +42,5 @@
         "--gpus=all", // Use all available GPUs
         "--name=rost"
     ],
-    "postCreateCommand": "sudo chown -R dev:dev /workspace; sudo chown -R dev:dev /opt/cargo",
-    "postStartCommand": "find . -mindepth 1 -not -path \"./src/lidar_visualizer*\" -exec sudo chown -R dev:dev {} + && bash /workspace/src/lidar_visualizer/.devcontainer/entrypoint.sh true"
+    "postStartCommand": "bash /workspace/src/lidar_visualizer/.devcontainer/entrypoint.sh true"
 }

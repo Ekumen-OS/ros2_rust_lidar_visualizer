@@ -1,0 +1,61 @@
+name: Clippy CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Builds colcon package so clippy has all dependencies available.
+      - name: Build
+        uses: devcontainers/ci@v0.3
+        with:
+          configFile: .devcontainer/ci/devcontainer.json
+          imageName: ghcr.io/${{ github.repository }}-devcontainer
+          cacheFrom: ghcr.io/${{ github.repository }}-devcontainer
+          push: filter
+          refFilterForPush: refs/heads/main
+          runCmd: |
+            set -e
+            source /opt/ros/humble/setup.bash
+            colcon build --packages-up-to lidar_visualizer
+      # Runs clippy scoped to this crate only, so dependencies warnings don't make CI fail.
+      - name: cargo clippy
+        uses: devcontainers/ci@v0.3
+        with:
+          configFile: .devcontainer/ci/devcontainer.json
+          imageName: ghcr.io/${{ github.repository }}-devcontainer
+          cacheFrom: ghcr.io/${{ github.repository }}-devcontainer
+          push: filter
+          refFilterForPush: refs/heads/main
+          runCmd: |
+            set -e
+            source /opt/ros/humble/setup.bash
+            source install/setup.bash
+            cd src/lidar_visualizer
+            cargo clippy --all-targets --no-deps -- -D warnings

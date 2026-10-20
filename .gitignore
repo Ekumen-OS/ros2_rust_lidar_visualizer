@@ -2,7 +2,9 @@ target
 build
 install
 log
+.ci-cache
 **/target
 **/build
 **/install
 **/log
+**/.ci-cache

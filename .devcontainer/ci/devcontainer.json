@@ -1,0 +1,16 @@
+{
+    "name": "ros2-rust CI",
+    "build": {
+        "dockerfile": "../rust-dev/Dockerfile",
+        "context": "..",
+        "target": "base",
+        "args": {
+            "ROS_DISTRO": "humble"
+        }
+    },
+    "overrideCommand": true,
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/src/lidar_visualizer,type=bind",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "root",
+    "postStartCommand": "bash /workspace/src/lidar_visualizer/.devcontainer/entrypoint.sh true"
+}

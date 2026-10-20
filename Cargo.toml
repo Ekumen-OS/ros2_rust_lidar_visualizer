@@ -6,6 +6,7 @@ edition = "2021"
 rust-version = "1.95.0"
 
 [dependencies]
-rclrs = "0.7"
+rclrs = "0.8"
+ros-env = "0.3"
+
 rerun = { version = "0.34", features = ["web_viewer"] }
-sensor_msgs = "*"
