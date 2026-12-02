@@ -25,7 +25,7 @@ Alternatively, build the container from your terminal with
 
 ```bash
 docker build -f .devcontainer/rust-dev/Dockerfile .devcontainer \
-  --build-arg ROS_VERSION=humble \
+  --build-arg ROS_DISTRO=humble \
   --build-arg USER_UID=$(id -u) \
   --build-arg USER_GID=$(id -g) \
   -t lidar-visualizer-humble
