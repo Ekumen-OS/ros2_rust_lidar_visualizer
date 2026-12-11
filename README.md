@@ -77,5 +77,8 @@ Open another terminal and reproduce the rosbag with the pre-recorded LiDAR infor
 ros2 bag play /workspace/src/lidar_visualizer/lidar_bag_recording_${ROS_DISTRO}
 ```
 
-After opening `http://localhost:<http_web_port>/?url=rerun+http://127.0.0.1:<grpc_port>/proxy` in your browser, you should see something like this:
+After opening
+`http://localhost:<http_web_port>/?url=rerun+http://127.0.0.1:<grpc_port>/proxy`
+in your browser, you should see something like this:
+
 ![alt text](assets/images/rerun.png)
