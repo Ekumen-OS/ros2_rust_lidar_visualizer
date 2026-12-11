@@ -49,7 +49,7 @@ jobs:
           refFilterForPush: refs/heads/main
           runCmd: |
             set -e
-            source /opt/ros/humble/setup.bash
+            source /opt/ros/jazzy/setup.bash
             colcon build --packages-up-to lidar_visualizer
       # Runs clippy scoped to this crate only, so dependencies warnings don't make CI fail.
       - name: cargo clippy
@@ -62,7 +62,7 @@ jobs:
           refFilterForPush: refs/heads/main
           runCmd: |
             set -e
-            source /opt/ros/humble/setup.bash
+            source /opt/ros/jazzy/setup.bash
             source install/setup.bash
             cd src/lidar_visualizer
             cargo clippy --all-targets --no-deps -- -D warnings
