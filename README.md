@@ -25,10 +25,10 @@ Alternatively, build the container from your terminal with
 
 ```bash
 docker build -f .devcontainer/rust-dev/Dockerfile .devcontainer \
-  --build-arg ROS_DISTRO=humble \
+  --build-arg ROS_DISTRO=jazzy \
   --build-arg USER_UID=$(id -u) \
   --build-arg USER_GID=$(id -g) \
-  -t lidar-visualizer-humble
+  -t lidar-visualizer-jazzy
 ```
 
 And start it with
@@ -40,7 +40,7 @@ docker run -it --rm \
   -v $(pwd):/workspace/src/lidar_visualizer \
   -w /workspace \
   --network=host \
-  lidar-visualizer-humble
+  lidar-visualizer-jazzy
 ```
 
 ### 2. Run instructions
@@ -48,7 +48,7 @@ docker run -it --rm \
 #### Build
 
 ```bash
-. /opt/ros/humble/setup.bash
+. /opt/ros/${ROS_DISTRO}/setup.bash
 colcon build --packages-up-to lidar_visualizer
 ```
 
@@ -73,6 +73,12 @@ ros2 run lidar_visualizer lidar_visualizer --ros-args \
 Open another terminal and reproduce the rosbag with the pre-recorded LiDAR information
 
 ```bash
-. /opt/ros/humble/setup.bash
+. /opt/ros/${ROS_DISTRO}/setup.bash
 ros2 bag play /workspace/src/lidar_visualizer/lidar_bag_recording_${ROS_DISTRO}
 ```
+
+After opening
+`http://localhost:<http_web_port>/?url=rerun+http://127.0.0.1:<grpc_port>/proxy`
+in your browser, you should see something like this:
+
+![alt text](assets/images/rerun.png)
